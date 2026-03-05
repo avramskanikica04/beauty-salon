@@ -1,0 +1,44 @@
+CREATE DATABASE IF NOT EXISTS beauty_salon;
+USE beauty_salon;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    age INT(3) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('user','manager') NOT NULL DEFAULT 'user',
+    manager_code VARCHAR(50) NULL DEFAULT '0'
+);
+CREATE TABLE IF NOT EXISTS treatments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS appointments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tretment_id INT NOT NULL,
+    appointment_datetime DATETIME NOT NULL,
+    status ENUM('sloboden','rezerviran') NOT NULL DEFAULT 'sloboden',
+    FOREIGN KEY (tretment_id) REFERENCES treatments(id) ON DELETE CASCADE
+);
+DELETE FROM treatments;
+INSERT INTO treatments (id,name, price) VALUES
+(1,'Маникир', 500),
+(2,'Педикир', 600),
+(3,'Фризура', 800),
+(4,'Масажа', 1000);
+DELETE FROM appointments;
+INSERT INTO appointments (tretment_id, appointment_datetime) VALUES
+(1, '2026-03-06 10:00:00'),
+(1, '2026-03-06 12:00:00'),
+(2, '2026-03-07 09:00:00'),
+(3, '2026-03-07 11:00:00'),
+(4, '2026-03-08 14:00:00');
+DELETE FROM users;
+INSERT INTO users (first_name, last_name, age, password, role, manager_code) VALUES
+('Ana', 'Petrova', 25, '1234', 'user', '0'),
+('Marko', 'Ivanov', 30, '1234', 'user', '0'),
+('Elena', 'Georgieva', 28, '1234', 'user', '0'),
+('Stefan', 'Kolev', 35, '1234', 'manager', 'SECRET123');
